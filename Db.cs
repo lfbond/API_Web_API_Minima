@@ -43,9 +43,10 @@ namespace PizzaStore.DB;
      }).ToList();
      return update;
    }
-
+   
    public static void RemovePizza(int id)
-   {
-     _pizzas = _pizzas.FindAll(pizza => pizza.Id != id).ToList();
-   }
+    {
+        _pizzas = _pizzas.FindAll(pizza => pizza.Id != id).ToList();
+    }
  }
+
