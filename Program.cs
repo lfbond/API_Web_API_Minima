@@ -9,10 +9,27 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSqlite<PizzaDb>(connectionString);
 builder.Services.AddSwaggerGen(c =>
 {
-     c.SwaggerDoc("v1", new OpenApiInfo {
-         Title = "PizzaStore API",
-         Description = "Making the Pizzas you love",
-         Version = "v1" });
+   c.SwaggerDoc("v1", new OpenApiInfo
+   {
+      Title = "PizzaStore API",
+      Description = "Making the Pizzas you love",
+      Version = "v1"
+   });
+});
+
+// 1) define a unique string
+string MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
+
+// 2) define allowed domains, in this case "http://example.com" and "*" = all
+//    domains, for testing purposes only.
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: MyAllowSpecificOrigins,
+      builder =>
+      {
+          builder.WithOrigins(
+            "http://example.com", "*");
+      });
 });
 
 var app = builder.Build();
@@ -24,6 +41,9 @@ if (app.Environment.IsDevelopment())
       c.SwaggerEndpoint("/swagger/v1/swagger.json", "PizzaStore API V1");
    });
 }
+
+// 3) use the capability
+app.UseCors(MyAllowSpecificOrigins);
 
 app.MapGet("/", () => "Hello World!");
 
